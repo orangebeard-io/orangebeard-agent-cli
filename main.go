@@ -55,6 +55,7 @@ func usage() {
 Usage:
   orangebeard-report init --endpoint URL --token TOKEN --project NAME
       Writes connection details to .orangebeard/config.env (gitignore this).
+      TOKEN is a personal access token with the listener scope (obp_...).
 
   orangebeard-report report <path-to-bulk-run.json>
       Reads a bulk test-run JSON document, posts it in one call, and prints
@@ -68,8 +69,8 @@ on staying identical across runs.
 
 func runInit(args []string) error {
 	fs := flag.NewFlagSet("init", flag.ContinueOnError)
-	endpoint := fs.String("endpoint", "", "Orangebeard endpoint, e.g. https://my-tenant.orangebeard.app (required)")
-	token := fs.String("token", "", "Orangebeard project access token (required)")
+	endpoint := fs.String("endpoint", "", "Orangebeard endpoint, e.g. https://app.orangebeard.io/[organization] (required)")
+	token := fs.String("token", "", "personal access token with the listener scope, obp_... (required)")
 	project := fs.String("project", "", "Orangebeard project name (required)")
 	if err := fs.Parse(args); err != nil {
 		return err
@@ -93,7 +94,7 @@ func runInit(args []string) error {
 	if err := orangebeard.SaveConfig(".", cfg); err != nil {
 		return err
 	}
-	fmt.Println("Wrote .orangebeard/config.env — add .orangebeard/ to .gitignore, it holds a project access token.")
+	fmt.Println("Wrote .orangebeard/config.env — add .orangebeard/ to .gitignore, it holds your access token.")
 	return nil
 }
 

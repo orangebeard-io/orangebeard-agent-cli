@@ -8,7 +8,7 @@ import (
 func TestConfig_SaveThenLoad_RoundTrips(t *testing.T) {
 	dir := t.TempDir()
 	want := Config{
-		Endpoint: "https://my-tenant.orangebeard.app",
+		Endpoint: "https://app.orangebeard.io/[organization]",
 		Token:    "abc-123-token",
 		Project:  "my-project",
 	}

@@ -20,8 +20,8 @@ func configPath(dir string) string {
 	return filepath.Join(dir, ".orangebeard", "config.env")
 }
 
-// SaveConfig writes cfg to <dir>/.orangebeard/config.env. The file holds a
-// project access token, so it's created with owner-only permissions and the
+// SaveConfig writes cfg to <dir>/.orangebeard/config.env. The file holds an
+// access token, so it's created with owner-only permissions and the
 // caller is expected to gitignore the .orangebeard directory.
 func SaveConfig(dir string, cfg Config) error {
 	path := configPath(dir)
