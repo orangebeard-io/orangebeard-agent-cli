@@ -1,3 +1,3 @@
 module github.com/orangebeard-io/orangebeard-agent-cli
 
-go 1.27.0
+go 1.27.4

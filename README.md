@@ -34,7 +34,8 @@ a zero-dependency static binary for linux/darwin/windows (amd64+arm64).
 Extract the archive and put `orangebeard-report` (or `orangebeard-report.exe`
 on Windows) on your `PATH`.
 
-**Or build from source** (requires Go 1.22+):
+**Or build from source** (requires Go 1.27 or newer). `go install` names the binary
+`orangebeard-agent-cli`; rename it to `orangebeard-report`:
 
 ```sh
 go install github.com/orangebeard-io/orangebeard-agent-cli@latest
@@ -101,15 +102,18 @@ instructions themselves don't assume Claude Code, only the CLI they wrap.
 
 ```sh
 # Once per project — writes .orangebeard/config.env (gitignore this: it holds a token)
-orangebeard-report init --endpoint https://my-tenant.orangebeard.app --token <project-token> --project my-project
+orangebeard-report init --endpoint https://app.orangebeard.io/[organization] --token obp_YOUR_TOKEN --project my-project
 ```
 
 Configuration is per-project, not global — run `init` again for every
-separate project/repo you want to report from. Use the **full** endpoint URL
-your Orangebeard instance gives you, including any tenant-specific path
-segment (e.g. `https://app-acc.orangebeard.io/orangebeard`, where
-`/orangebeard` identifies the tenant) — the server routes on it, so
+separate project/repo you want to report from. The endpoint is your
+Orangebeard address including the organization
+(`https://app.orangebeard.io/[organization]`) — the server routes on it, so
 shortening it to a bare host will break.
+
+The token is a personal access token with the `Listener` scope (`obp_...`),
+with access to the project. The older listener token (UUID) still works, but
+is deprecated and stops working on 1 April 2027.
 
 ### 4. Try it
 

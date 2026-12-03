@@ -73,17 +73,16 @@ strictly better than a one-off bulk-import call:
    - Check whether `.orangebeard/config.env` already exists here. If it
      does, you're done — skip straight to reporting.
    - If it doesn't, you must gather and store three things by running
-     `orangebeard-report init --endpoint <url> --token <token> --project <name>`
+     `orangebeard-report init --endpoint [url] --token [token] --project [name]`
      **before** doing anything else:
      - **`--endpoint`** — the full base URL, exactly as the user gives it to
-       you, **including any tenant-specific path segment**. Orangebeard
-       instances can route by tenant through the URL itself (e.g.
-       `https://app-acc.orangebeard.io/orangebeard`, where `/orangebeard` is
-       the tenant, not just a path) — the server derives the tenant from
-       this, so truncating it to a bare host silently breaks routing. Ask
-       for and store the exact URL; don't reconstruct or shorten it.
+       you, **including the organization**
+       (`https://app.orangebeard.io/[organization]`). The server routes on it,
+       so truncating it to a bare host silently breaks routing. Ask for and
+       store the exact URL; don't reconstruct or shorten it.
      - **`--project`** — the Orangebeard project name.
-     - **`--token`** — the project access token.
+     - **`--token`** — a personal access token with the `Listener` scope
+       (`obp_...`) that has access to the project.
    - **Ask the user** for whichever of these you don't already have. Never
      invent, guess, or reuse a value from a different project's setup.
 

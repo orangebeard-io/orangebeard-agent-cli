@@ -66,8 +66,8 @@ func (e *UnexpectedStatusError) Error() string {
 
 // Client talks to Orangebeard's bulk test-run import endpoint.
 type Client struct {
-	Endpoint string // e.g. https://my-tenant.orangebeard.app
-	Token    string // project access token
+	Endpoint string // e.g. https://app.orangebeard.io/[organization]
+	Token    string // personal access token (obp_...)
 	Project  string
 
 	// HTTPClient overrides the default HTTP client; nil uses http.DefaultClient.
